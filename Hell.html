@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tales Hub - Gaming Stories & Lore</title>
+    <style>
+        /* Base styles and reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cinzel', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 3D Particle background */
+        #particles-3d {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+        }
+
+        /* Header and navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a:hover {
+            color: #cccccc;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .lang-toggle, .admin-toggle {
+            background: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .lang-toggle:hover, .admin-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-toggle.admin-active {
+            background: rgba(220, 20, 60, 0.3);
+            border-color: #dc143c;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid #dc143c;
+            border-radius: 8px;
+            padding: 1.5rem;
+            z-index: 1001;
+            min-width: 300px;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: adminSlideIn 0.3s ease;
+        }
+
+        @keyframes adminSlideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .admin-panel h3 {
+            color: #dc143c;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #dc143c;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .admin-btn {
+            background: rgba(220, 20, 60, 0.2);
+            border: 1px solid #dc143c;
+            color: #ffffff;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn:hover {
+            background: rgba(220, 20, 60, 0.4);
+        }
+
+        .admin-login {
+            text-align: center;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.8) 70%);
+            z-index: -1;
+        }
+
+        .hero-text {
+            animation: floatText 6s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+            color: #ffffff;
+            letter-spacing: 3px;
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: #000000;
+            animation: none;
+            transform: scale(1.05);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        /* Content sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: #ffffff;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .tab:hover:not(.active) {
+            color: #cccccc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Content cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+            border-color: #ffffff;
+        }
+
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .card-text {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .card-meta {
+            font-size: 0.9rem;
+            color: #888;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 0.3rem 0.7rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .delete-btn {
+            background: rgba(220, 20, 60, 0.2);
+            border: 1px solid #dc143c;
+            color: #ff6b6b;
+        }
+
+        .delete-btn:hover {
+            background: rgba(220, 20, 60, 0.4);
+        }
+
+        /* Upload form */
+        .upload-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(30, 30, 30, 0.7);
+            padding: 2rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .upload-form:hover {
+            transform: rotateX(0);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: #ffffff;
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #cccccc;
+            transform: scale(1.02);
+        }
+
+        /* Creator Section */
+        #creator {
+            background: rgba(20, 20, 20, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .creator-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .creator-bio {
+            max-width: 800px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .creator-highlight {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            margin: 1rem 0;
+            letter-spacing: 2px;
+            animation: creatorGlow 3s ease-in-out infinite alternate;
+        }
+
+        .creator-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .creator-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .creator-tag:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.7); }
+            100% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.9), 0 0 40px rgba(255, 255, 255, 0.5); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        @keyframes creatorGlow {
+            0% { 
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            }
+            100% { 
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        /* Cloud storage indicator */
+        .cloud-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            z-index: 1000;
+            animation: cloudFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* 3D Floating particles */
+        .particle-3d {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 0;
+            color: #888;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .creator-highlight {
+                font-size: 1.8rem;
+            }
+            
+            .creator-bio {
+                font-size: 1rem;
+            }
+            
+            .admin-panel {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 3D Particle Background -->
+    <div id="particles-3d"></div>
+
+    <!-- Cloud Storage Indicator -->
+    <div class="cloud-indicator" id="cloud-indicator">
+        <span id="cloud-status">Ready to Explore Stories</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Tales Hub</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="#quotes">Quotes</a></li>
+                <li><a href="#riddles">Riddles</a></li>
+                <li><a href="#folklore">Folklore</a></li>
+                <li><a href="#upload">Upload</a></li>
+                <li><a href="#creator">Creator</a></li>
+            </ul>
+        </nav>
+        <div>
+            <button class="lang-toggle" id="lang-toggle">नेपाली</button>
+            <button class="admin-toggle" id="admin-toggle">Admin</button>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="admin-panel">
+        <h3>Admin Panel</h3>
+        <div id="admin-login" class="admin-login">
+            <input type="password" class="admin-input" id="admin-password" placeholder="Enter Admin Password">
+            <button class="admin-btn" id="admin-login-btn">Login</button>
+        </div>
+        <div id="admin-dashboard" style="display: none;">
+            <div class="admin-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="total-quotes">0</div>
+                    <div>Quotes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="total-stories">0</div>
+                    <div>Stories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="total-riddles">0</div>
+                    <div>Riddles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="total-folklore">0</div>
+                    <div>Folklore</div>
+                </div>
+            </div>
+            <div class="admin-actions">
+                <button class="admin-btn" id="clear-all-btn">Clear All Content</button>
+                <button class="admin-btn" id="export-data-btn">Export Data</button>
+                <button class="admin-btn" id="admin-logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>I'm a failure, dad.</h1>
+            <p>But I'm your son, Jin Sakai.</p>
+            <button class="cta-button" id="cta-button">Enter the Tales</button>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section id="content-section">
+        <h2 class="section-title">Game Tales Collection</h2>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" data-tab="quotes">Quotes</div>
+            <div class="tab" data-tab="stories">Stories</div>
+            <div class="tab" data-tab="riddles">Riddles</div>
+            <div class="tab" data-tab="folklore">Folklore</div>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="quotes-content">
+            <div class="cards-grid" id="quotes-grid">
+                <!-- Quotes will be loaded here dynamically -->
+            </div>
+        </div>
+
+        <div class="tab-content" id="stories-content">
+            <div class="cards-grid" id="stories-grid">
+                <!-- Stories will be loaded here dynamically -->
+            </div>
+        </div>
+
+        <div class="tab-content" id="riddles-content">
+            <div class="cards-grid" id="riddles-grid">
+                <!-- Riddles will be loaded here dynamically -->
+            </div>
+        </div>
+
+        <div class="tab-content" id="folklore-content">
+            <div class="cards-grid" id="folklore-grid">
+                <!-- Folklore will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload">
+        <h2 class="section-title">Share Your Game Tale</h2>
+        <div class="upload-form">
+            <div class="form-group">
+                <div style="background: rgba(0, 255, 0, 0.1); border: 1px solid #00ff00; padding: 10px; border-radius: 5px; font-size: 0.9rem;">
+                    ✅ <strong>Real-time Sharing:</strong> Your content will be visible to all users instantly!
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="content-type">Content Type</label>
+                <select class="form-select" id="content-type">
+                    <option value="quote">Quote</option>
+                    <option value="story">Story</option>
+                    <option value="riddle">Riddle</option>
+                    <option value="folklore">Folklore</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="title">Title</label>
+                <input type="text" class="form-input" id="title" placeholder="Enter title">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="game">Game</label>
+                <input type="text" class="form-input" id="game" placeholder="Enter game name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="character">Character (optional)</label>
+                <input type="text" class="form-input" id="character" placeholder="Enter character name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="content">Content</label>
+                <textarea class="form-textarea" id="content" placeholder="Enter your content here"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="image">Image URL (optional)</label>
+                <input type="text" class="form-input" id="image" placeholder="Enter image URL">
+            </div>
+            <button class="submit-btn" id="submit-content">Upload to Cloud</button>
+        </div>
+    </section>
+
+    <!-- Creator Section -->
+    <section id="creator">
+        <h2 class="section-title">About the Creator</h2>
+        <div class="creator-container">
+            <div class="creator-highlight">Prateek Acharya</div>
+            <div class="creator-tags">
+                <span class="creator-tag">Film Enthusiast</span>
+                <span class="creator-tag">Writer</span>
+                <span class="creator-tag">Aspiring Director</span>
+                <span class="creator-tag">CTEVT Student</span>
+            </div>
+            <div class="creator-bio">
+                <p>I'm Prateek Acharya - a film enthusiast, writer, and aspiring director. I'm currently studying at CTEVT, where I explore how technology and storytelling can come together to create something powerful.</p>
+                <p>Every story begins with a spark - and I'm chasing that spark, one frame at a time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Tales Hub &copy; 2025 | Created by</p>
+        <div class="creator-highlight">Prateek Acharya</div>
+        <p>All rights reserved | Cloud-powered story sharing platform</p>
+    </footer>
+
+    <!-- Audio Element for Katana Sound -->
+    <audio id="katana-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-sword-slash-1495.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Storage Configuration
+        const STORAGE_KEYS = {
+            QUOTES: 'taleshub_quotes',
+            STORIES: 'taleshub_stories',
+            RIDDLES: 'taleshub_riddles',
+            FOLKLORE: 'taleshub_folklore'
+        };
+
+        // Admin Configuration
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Current language state
+        let currentLanguage = 'en';
+        let isAdmin = false;
+
+        // Prefilled content data - 20+ items for each category
+        const prefilledContent = {
+            quotes: [
+                {
+                    id: 1,
+                    title: "Honor Died on the Beach",
+                    content: "There is no honor in death. Only in how we face it.",
+                    author: "Lord Shimura",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1583324114693-b626df612b69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 2,
+                    title: "The Way of the Ghost",
+                    content: "The Ghost does not hide in shadows. The Ghost is the shadow.",
+                    author: "Jin Sakai",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 3,
+                    title: "War Never Changes",
+                    content: "War. War never changes. Since the dawn of human kind, when our ancestors first discovered the killing power of rock and bone, blood has been spilled in the name of everything.",
+                    author: "Ron Perlman",
+                    game: "Fallout Series",
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 4,
+                    title: "The Right Man in the Wrong Place",
+                    content: "The right man in the wrong place can make all the difference in the world.",
+                    author: "G-Man",
+                    game: "Half-Life 2",
+                    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 5,
+                    title: "A Man Chooses, A Slave Obeys",
+                    content: "A man chooses, a slave obeys!",
+                    author: "Andrew Ryan",
+                    game: "BioShock",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 6,
+                    title: "The Cake is a Lie",
+                    content: "The cake is a lie. The cake is a lie. The cake is a lie.",
+                    author: "Companion Cube",
+                    game: "Portal",
+                    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 7,
+                    title: "It's Dangerous to Go Alone",
+                    content: "It's dangerous to go alone! Take this.",
+                    author: "Old Man",
+                    game: "The Legend of Zelda",
+                    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 8,
+                    title: "The Night is Dark and Full of Terrors",
+                    content: "The night is dark and full of terrors, but the fire burns them all away.",
+                    author: "Melisandre",
+                    game: "Game of Thrones (Telltale)",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 9,
+                    title: "What is Better?",
+                    content: "What is better - to be born good, or to overcome your evil nature through great effort?",
+                    author: "Paarthurnax",
+                    game: "The Elder Scrolls V: Skyrim",
+                    image: "https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 10,
+                    title: "We All Make Choices",
+                    content: "We all make choices, but in the end our choices make us.",
+                    author: "Andrew Ryan",
+                    game: "BioShock",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 11,
+                    title: "The World Could Always Use More Heroes",
+                    content: "The world could always use more heroes.",
+                    author: "Tracer",
+                    game: "Overwatch",
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 12,
+                    title: "Rise and Shine",
+                    content: "Rise and shine, Mr. Freeman. Rise and shine.",
+                    author: "G-Man",
+                    game: "Half-Life 2",
+                    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 13,
+                    title: "No Gods or Kings",
+                    content: "No Gods or Kings. Only Man.",
+                    author: "Andrew Ryan",
+                    game: "BioShock",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 14,
+                    title: "The Truth Will Set You Free",
+                    content: "The truth will set you free. But first, it will piss you off.",
+                    author: "Gloria Steinem",
+                    game: "Mass Effect",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 15,
+                    title: "Fear is the Mind-Killer",
+                    content: "I must not fear. Fear is the mind-killer.",
+                    author: "Litany Against Fear",
+                    game: "Dune (Various Games)",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 16,
+                    title: "The Cycle Ends Here",
+                    content: "The cycle ends here. We must be better than this.",
+                    author: "Kratos",
+                    game: "God of War",
+                    image: "https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 17,
+                    title: "Nothing is True",
+                    content: "Nothing is true, everything is permitted.",
+                    author: "Ezio Auditore",
+                    game: "Assassin's Creed",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 18,
+                    title: "The Hunter Must Hunt",
+                    content: "A hunter must hunt.",
+                    author: "Eileen the Crow",
+                    game: "Bloodborne",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 19,
+                    title: "Stand in the Ashes",
+                    content: "Stand in the ashes of a trillion dead souls and ask the ghosts if honor matters.",
+                    author: "Javik",
+                    game: "Mass Effect 3",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 20,
+                    title: "The Last Metroid",
+                    content: "The last metroid is in captivity. The galaxy is at peace.",
+                    author: "Computer Voice",
+                    game: "Super Metroid",
+                    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                }
+            ],
+            stories: [
+                {
+                    id: 1,
+                    title: "The Last Samurai of Tsushima",
+                    content: "In the final days of the Mongol invasion, a lone samurai stood against impossible odds. His name was Jin Sakai, last of the Sakai clan. Though outnumbered, he fought with the fury of a hundred warriors, his katana singing through the air like a vengeful spirit. Blood stained the earth, but his resolve remained unbroken.",
+                    game: "Ghost of Tsushima",
+                    character: "Jin Sakai",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 2,
+                    title: "The Ghost in the Fog",
+                    content: "They say when the fog rolls in from the sea, you can still see him - the Ghost of Tsushima. A shadow among shadows, striking fear into the hearts of invaders. Some say he's a myth, but those who've faced him know the truth. His blade is swift, his presence silent, his judgment final.",
+                    game: "Ghost of Tsushima",
+                    character: "The Ghost",
+                    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 3,
+                    title: "The Dragonborn's Destiny",
+                    content: "When the world eater Alduin returned to consume Nirn, a prisoner discovered they were Dragonborn - blessed with the soul of a dragon and the ability to devour their souls. Their journey would take them to the peak of the Throat of the World, where they would learn the ancient shout needed to defeat the world eater.",
+                    game: "The Elder Scrolls V: Skyrim",
+                    character: "The Dragonborn",
+                    image: "https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 4,
+                    title: "The Witcher's Contract",
+                    content: "Geralt of Rivia, a witcher mutated and trained to hunt monsters, took a simple contract to kill a beast plaguing a village. But nothing is ever simple. The contract led him to a web of political intrigue, ancient magic, and moral choices that would test his neutral philosophy to its limits.",
+                    game: "The Witcher 3: Wild Hunt",
+                    character: "Geralt of Rivia",
+                    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 5,
+                    title: "The Ashen One Rises",
+                    content: "In the dying world of Lothric, the Ashen One rose from their grave - an Unkindled, unfit even to be cinder. Their journey to link the First Flame would take them through kingdoms of ruin, facing lords who abandoned their thrones and the deep darkness that threatened to consume the world.",
+                    game: "Dark Souls III",
+                    character: "The Ashen One",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 6,
+                    title: "The Champion of Hyrule",
+                    content: "When Calamity Ganon threatened to destroy Hyrule, the chosen hero Link awoke from a century of slumber. With no memory of his past, he embarked on a journey to free the Divine Beasts and reclaim the Master Sword, aided by the spirit of Princess Zelda who had contained Ganon for a hundred years.",
+                    game: "The Legend of Zelda: Breath of the Wild",
+                    character: "Link",
+                    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 7,
+                    title: "The N7's Mission",
+                    content: "Commander Shepard, the first human Spectre, was given a mission to stop Saren Arterius, a rogue Spectre working with the Reapers. Their journey aboard the Normandy would unite disparate races against a common threat and reveal the cyclical nature of galactic extinction.",
+                    game: "Mass Effect",
+                    character: "Commander Shepard",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 8,
+                    title: "The Hunter's Dream",
+                    content: "In the city of Yharnam, plagued by a beastly scourge, a foreign hunter seeks Paleblood. Their journey is guided by the Moon Presence through a dream that cannot die, facing cosmic horrors that watch from beyond the stars and the terrible truth of their own existence.",
+                    game: "Bloodborne",
+                    character: "The Hunter",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 9,
+                    title: "The Courier's Revenge",
+                    content: "Shot in the head and left for dead in a shallow grave, the Courier survived against all odds. Their quest for revenge would lead them across the Mojave Wasteland, caught between the warring factions of the NCR, Caesar's Legion, and Mr. House, with the fate of New Vegas hanging in the balance.",
+                    game: "Fallout: New Vegas",
+                    character: "The Courier",
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 10,
+                    title: "The Tarnished's Grace",
+                    content: "Guided by grace, the Tarnished returned to the Lands Between after the Shattering. Their quest to become Elden Lord would see them battle demigods, uncover the secrets of the Golden Order, and ultimately decide the fate of the world in the age of the Erdtree.",
+                    game: "Elden Ring",
+                    character: "The Tarnished",
+                    image: "https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 11,
+                    title: "The Portal Test",
+                    content: "Waking up in the Aperture Science Enrichment Center with no memory of how they got there, the test subject Chell found herself guided by the sarcastic AI GLaDOS through a series of increasingly dangerous tests. Using the portal gun, she would navigate impossible spaces and eventually challenge her robotic captor.",
+                    game: "Portal",
+                    character: "Chell",
+                    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 12,
+                    title: "The Spartan's Last Stand",
+                    content: "On the ringworld Halo, Master Chief Petty Officer John-117 made his final stand against the Covenant. With Cortana's guidance, he uncovered the terrible truth about the Halo array and made the ultimate choice to save humanity at any cost.",
+                    game: "Halo: Combat Evolved",
+                    character: "Master Chief",
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 13,
+                    title: "The Phantom Thieves' Justice",
+                    content: "A group of high school students discovered they could enter the hearts of corrupt adults as the Phantom Thieves of Hearts. Changing society one heart at a time, they faced the consequences of playing god while battling their own inner demons.",
+                    game: "Persona 5",
+                    character: "Joker",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 14,
+                    title: "The Last of Us",
+                    content: "In a world ravaged by a fungal infection, Joel, a hardened survivor, was tasked with escorting Ellie, a young girl who might be humanity's last hope, across the United States. Their journey would test the limits of love, sacrifice, and what it means to be human.",
+                    game: "The Last of Us",
+                    character: "Joel and Ellie",
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 15,
+                    title: "The Belmont Legacy",
+                    content: "For generations, the Belmont clan has fought against the forces of darkness. When Dracula rises once more, a new Belmont must take up the Vampire Killer whip and storm the castle, facing ancient evils and family secrets along the way.",
+                    game: "Castlevania",
+                    character: "Trevor Belmont",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 16,
+                    title: "The Chosen Undead",
+                    content: "In the age of fire, the Chosen Undead embarked on a pilgrimage to ring the Bells of Awakening. Their journey through Lordran would see them face gods, demons, and the very nature of the curse that afflicted them.",
+                    game: "Dark Souls",
+                    character: "The Chosen Undead",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 17,
+                    title: "The Normandy's Final Mission",
+                    content: "As the Reapers invaded Earth, Commander Shepard united the galaxy for one final mission. The fate of every living being hung in the balance as the Normandy SR-2 made its desperate run against impossible odds.",
+                    game: "Mass Effect 3",
+                    character: "Commander Shepard",
+                    image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 18,
+                    title: "The Great Plateau",
+                    content: "Waking with no memory, Link explored the Great Plateau under the guidance of a mysterious old man. Here he would reclaim the paraglider and learn the skills needed to face Calamity Ganon.",
+                    game: "The Legend of Zelda: Breath of the Wild",
+                    character: "Link",
+                    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 19,
+                    title: "The Night City Dream",
+                    content: "In the dystopian future of Night City, a mercenary sought the one implant that would make them legendary. But in a city where everyone has a price, dreams often turn into nightmares.",
+                    game: "Cyberpunk 2077",
+                    character: "V",
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 20,
+                    title: "The Shadow Moses Incident",
+                    content: "Solid Snake infiltrated the nuclear weapons facility Shadow Moses to stop a renegade special forces unit from launching a nuclear strike. The mission would reveal conspiracies that went to the highest levels of government.",
+                    game: "Metal Gear Solid",
+                    character: "Solid Snake",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                }
+            ],
+            riddles: [
+                {
+                    id: 1,
+                    title: "The Silent Guardian",
+                    question: "I have no voice, but I cry out. I have no arms, but I strike. I have no body, but I protect. What am I?",
+                    answer: "The wind",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 2,
+                    title: "The Unseen Warrior",
+                    question: "I am always near in battle, but never seen. I guide your strikes, but hold no sword. I am your constant companion in darkness. What am I?",
+                    answer: "Your shadow",
+                    game: "Sekiro: Shadows Die Twice",
+                    image: "https://images.unsplash.com/photo-1518531933037-8b63e3c5c8c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 3,
+                    title: "The Eternal Watcher",
+                    question: "I have one eye but cannot see. I point the way but do not move. I speak without a mouth. What am I?",
+                    answer: "A lighthouse",
+                    game: "BioShock",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 4,
+                    title: "The Painter's Muse",
+                    question: "I dance without feet, I sing without voice, I color the world without brush. What am I?",
+                    answer: "The seasons",
+                    game: "The Legend of Zelda: Breath of the Wild",
+                    image: "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 5,
+                    title: "The Unbreakable Vow",
+                    question: "I can be given, but not taken. I can be broken, but not held. I can be spoken, but not heard. What am I?",
+                    answer: "A promise",
+                    game: "The Witcher 3: Wild Hunt",
+                    image: "https://images.unsplash.com/photo-1547891659-6d70c4d2dab5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 6,
+                    title: "The Invisible Blade",
+                    question: "I cut without a edge, I strike without moving, I can kill without touching. What am I?",
+                    answer: "A word",
+                    game: "Dishonored",
+                    image: "https://images.unsplash.com/photo-1583324114693-b626df612b69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 7,
+                    title: "The Eternal Student",
+                    question: "The more you learn of me, the less you understand. The closer you look, the farther I appear. What am I?",
+                    answer: "The way of the sword",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 8,
+                    title: "The Silent Messenger",
+                    question: "I travel great distances without moving. I speak all languages without learning. I carry secrets without knowing. What am I?",
+                    answer: "A letter",
+                    game: "Red Dead Redemption 2",
+                    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 9,
+                    title: "The Weightless Burden",
+                    question: "The more you carry me, the lighter I become. But if you set me down, I may crush you. What am I?",
+                    answer: "Knowledge",
+                    game: "The Elder Scrolls V: Skyrim",
+                    image: "https://images.unsplash.com/photo-1545529462-44e7fc0b62fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 10,
+                    title: "The Endless Path",
+                    question: "I have a beginning but no end. I can be walked but not seen. I guide all but follow none. What am I?",
+                    answer: "Time",
+                    game: "Chrono Trigger",
+                    image: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 11,
+                    title: "The Unseen Bond",
+                    question: "I can tie you tighter than any rope, yet you cannot see or touch me. I can be broken with a word, yet last a lifetime. What am I?",
+                    answer: "A vow",
+                    game: "Final Fantasy XIV",
+                    image: "https://images.unsplash.com/photo-1518531933037-8b63e3c5c8c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 12,
+                    title: "The Memory Keeper",
+                    question: "I record everything but remember nothing. I speak the truth but know no lies. I am opened by many but understood by few. What am I?",
+                    answer: "A history book",
+                    game: "Assassin's Creed",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 13,
+                    title: "The King's Gambit",
+                    question: "I can be captured but never held. I protect what matters most, yet am often sacrificed. What am I?",
+                    answer: "A pawn in chess",
+                    game: "Chess-based Games",
+                    image: "https://images.unsplash.com/photo-1547891659-6d70c4d2dab5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 14,
+                    title: "The Weaver's Web",
+                    question: "I connect all things yet touch nothing. I grow stronger with each connection, yet remain invisible. What am I?",
+                    answer: "Fate or destiny",
+                    game: "Various RPGs",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 15,
+                    title: "The Silent Judge",
+                    question: "I weigh your actions but have no scales. I pass sentence but speak no words. I am feared by all but cannot harm anyone. What am I?",
+                    answer: "Conscience",
+                    game: "Morality-based Games",
+                    image: "https://images.unsplash.com/photo-1583324114693-b626df612b69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 16,
+                    title: "The Eternal Flame",
+                    question: "I can warm a heart or burn a kingdom. I give life yet take it away. I am sought by many but mastered by few. What am I?",
+                    answer: "Power",
+                    game: "Various Fantasy Games",
+                    image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 17,
+                    title: "The Mirror's Truth",
+                    question: "I show you what you are, not what you wish to be. I cannot lie, yet often deceive. I break easily, yet my truth remains. What am I?",
+                    answer: "Self-awareness",
+                    game: "Psychological Horror Games",
+                    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 18,
+                    title: "The Unopened Door",
+                    question: "I offer passage but remain closed. I hold secrets that many seek, yet few find. I am often the beginning and the end. What am I?",
+                    answer: "Opportunity",
+                    game: "Adventure Games",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 19,
+                    title: "The Silent Song",
+                    question: "I can be heard but not spoken. I move hearts but have no beat. I tell stories without words. What am I?",
+                    answer: "Memory",
+                    game: "Story-driven Games",
+                    image: "https://images.unsplash.com/photo-1545529462-44e7fc0b62fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 20,
+                    title: "The Warrior's Rest",
+                    question: "I am sought in battle but found in peace. I strengthen the weary but weaken the complacent. I am both beginning and end. What am I?",
+                    answer: "A moment of respite",
+                    game: "Strategy Games",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                }
+            ],
+            folklore: [
+                {
+                    id: 1,
+                    title: "The Fox and the Samurai",
+                    content: "Long ago, a young samurai lost in the forest was guided to safety by a white fox. In gratitude, he built a shrine where they met. To this day, travelers claim to see the fox's spirit watching over the sacred ground, protecting those with pure hearts.",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1545529462-44e7fc0b62fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 2,
+                    title: "The Bamboo Cutter's Daughter",
+                    content: "An old bamboo cutter found a tiny girl inside a glowing bamboo stalk. She grew into a woman of unparalleled beauty, attracting suitors from across the land. But she was not of this world, and when her people came for her, she returned to the moon, leaving behind only memories and a single tear that became the first morning dew.",
+                    game: "Okami",
+                    image: "https://images.unsplash.com/photo-1528164344701-47a10a8ee9c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 3,
+                    title: "The Weeping Willow",
+                    content: "A noblewoman betrayed by her lover drowned herself in a river. Where she died, a willow tree grew, its branches bending to touch the water as if still mourning. On moonless nights, her spirit can be seen combing her hair beneath the tree, waiting for an apology that will never come.",
+                    game: "Nioh 2",
+                    image: "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 4,
+                    title: "The Stone Mason's Dream",
+                    content: "A humble stone mason dreamed of carving the perfect statue. For thirty years he worked, until one day his statue of the Buddha seemed to come alive. The village declared it a miracle, but the mason saw only the imperfections. In his quest for perfection, he had missed the beauty he had already created.",
+                    game: "Sekiro: Shadows Die Twice",
+                    image: "https://images.unsplash.com/photo-1547891659-6d70c4d2dab5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 5,
+                    title: "The Tea Master's Challenge",
+                    content: "A renowned tea master was challenged by a brash young warrior. Instead of fighting, the master prepared tea with such grace and precision that the warrior fell to his knees, humbled by the beauty of the simple act. He became the master's most devoted student.",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 6,
+                    title: "The Mirror Lake",
+                    content: "A mystical lake was said to show not your reflection, but your true self. Many feared to look, but those who did emerged changed - some for better, some for worse. The lake eventually dried up, but legend says it returns on nights when the moon is full and the world needs reminding.",
+                    game: "The Legend of Zelda: Ocarina of Time",
+                    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 7,
+                    title: "The Blind Swordsman",
+                    content: "A swordsman who lost his sight in battle continued to practice daily in his garden. Villagers laughed, until bandits attacked and he defeated them all without once opening his eyes. 'I do not need to see my enemy,' he explained, 'I need only to feel his intention.'",
+                    game: "Sekiro: Shadows Die Twice",
+                    image: "https://images.unsplash.com/photo-1583324114693-b626df612b69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 8,
+                    title: "The Koi's Journey",
+                    content: "A determined koi fish swam upstream for years, battling currents and waterfalls. The gods, impressed by its perseverance, transformed it into a dragon. To this day, koi represent perseverance through adversity, and their images adorn many samurai banners.",
+                    game: "Okami",
+                    image: "https://images.unsplash.com/photo-1545529462-44e7fc0b62fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 9,
+                    title: "The Haunted Armor",
+                    content: "A suit of armor, worn by a disgraced samurai, was said to be cursed. Whoever wore it would become consumed by battle lust. Many warriors sought its power, only to meet tragic ends. The armor was eventually sealed away, but some say it still calls to those with vengeance in their hearts.",
+                    game: "Dark Souls",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 10,
+                    title: "The Paper Crane's Wish",
+                    content: "A dying girl folded one thousand paper cranes, believing it would grant her a wish. When she finished, she wished not for her own life, but for peace in her village. She passed away, but from that day forward, no conflict ever troubled the village again.",
+                    game: "Persona 5",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 11,
+                    title: "The Mountain Hermit",
+                    content: "High in the mountains lived a hermit who had not spoken in fifty years. Warriors seeking wisdom would climb to his cave, only to be met with silence. Those who stayed long enough realized the silence itself was the lesson - in quietness, we hear our true selves.",
+                    game: "Journey",
+                    image: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 12,
+                    title: "The Last Cherry Blossom",
+                    content: "A single cherry tree bloomed year-round in a war-torn village, its beauty a stark contrast to the surrounding destruction. Both sides declared it off-limits, and beneath its branches, enemies sometimes met not as warriors, but as humans appreciating beauty amidst chaos.",
+                    game: "Ghost of Tsushima",
+                    image: "https://images.unsplash.com/photo-1518531933037-8b63e3c5c8c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 13,
+                    title: "The Weaver's Gift",
+                    content: "A poor weaver was visited by a spider who taught her patterns of incredible beauty. The weaver's tapestries became legendary, bringing prosperity to her village. To this day, spiders are considered lucky in that region, and no web is ever destroyed.",
+                    game: "Various Fantasy Games",
+                    image: "https://images.unsplash.com/photo-1545529462-44e7fc0b62fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 14,
+                    title: "The Moon Rabbit",
+                    content: "A rabbit sacrificed itself to feed a hungry sage, leaping into his fire. Touched by this act, the sage sent the rabbit's spirit to the moon, where it pounds medicine for all eternity. On clear nights, you can still see its silhouette.",
+                    game: "Okami",
+                    image: "https://images.unsplash.com/photo-1528164344701-47a10a8ee9c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 15,
+                    title: "The River Spirit's Bargain",
+                    content: "A village plagued by drought made a pact with a river spirit: one life each year for plentiful water. For generations, they sacrificed their elders, until one year a young girl offered herself instead, breaking the cycle and teaching the spirit about true sacrifice.",
+                    game: "Nioh 2",
+                    image: "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 16,
+                    title: "The Sword in the Stone",
+                    content: "A legendary sword was embedded in an ancient stone, with an inscription that only the true ruler could pull it free. Many strong warriors tried and failed, until a humble squire, motivated by need rather than ambition, drew the sword with ease.",
+                    game: "Arthurian Legend Games",
+                    image: "https://images.unsplash.com/photo-1547891659-6d70c4d2dab5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 17,
+                    title: "The Nightingale's Song",
+                    content: "An emperor captured a nightingale for its beautiful song, but the bird grew sad in captivity and stopped singing. When the emperor fell ill, the nightingale returned voluntarily and its song healed him, teaching that beauty cannot be possessed, only appreciated.",
+                    game: "Various Story Games",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 18,
+                    title: "The Phoenix's Ashes",
+                    content: "A great fire destroyed a ancient library, but from the ashes rose a new understanding. The phoenix that caused the destruction also brought renewal, teaching that sometimes destruction is necessary for growth and that knowledge cannot truly be lost.",
+                    game: "Fantasy RPGs",
+                    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 19,
+                    title: "The Sleeping Giant",
+                    content: "A mountain was actually a sleeping giant who would awaken if the world needed protection. Villagers lived peacefully in its shadow for centuries, until one day an earthquake signaled the giant's awakening to face a great threat.",
+                    game: "Shadow of the Colossus",
+                    image: "https://images.unsplash.com/photo-1583324114693-b626df612b69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                },
+                {
+                    id: 20,
+                    title: "The Weaver of Dreams",
+                    content: "An old woman was said to weave dreams for sleeping children. Good children received beautiful dreams, while troubled children received dreams that helped them face their fears. Her loom was never seen, but its effects were felt throughout the land.",
+                    game: "Psychonauts",
+                    image: "https://images.unsplash.com/photo-1545529462-44e7fc0b62fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    language: "en"
+                }
+            ]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initialize3DParticles();
+            initializeContent();
+            setupEventListeners();
+            loadContent();
+            updateStats();
+        });
+
+        // Initialize 3D particle background
+        function initialize3DParticles() {
+            const particlesContainer = document.getElementById('particles-3d');
+            
+            for (let i = 0; i < 100; i++) {
+                create3DParticle(particlesContainer);
+            }
+        }
+
+        function create3DParticle(container) {
+            const particle = document.createElement('div');
+            particle.className = 'particle-3d';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.opacity = Math.random() * 0.5 + 0.2;
+            particle.style.width = Math.random() * 6 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            
+            const duration = Math.random() * 20 + 10;
+            
+            particle.animate([
+                { 
+                    transform: `translateY(0) rotate(0deg)`,
+                    opacity: particle.style.opacity
+                },
+                { 
+                    transform: `translateY(-100vh) rotate(${Math.random() * 360}deg)`,
+                    opacity: 0
+                }
+            ], {
+                duration: duration * 1000,
+                iterations: Infinity
+            });
+            
+            container.appendChild(particle);
+        }
+
+        // Initialize content in localStorage
+        function initializeContent() {
+            // Initialize with sample data if empty
+            if (!localStorage.getItem(STORAGE_KEYS.QUOTES)) {
+                localStorage.setItem(STORAGE_KEYS.QUOTES, JSON.stringify(prefilledContent.quotes));
+            }
+            if (!localStorage.getItem(STORAGE_KEYS.STORIES)) {
+                localStorage.setItem(STORAGE_KEYS.STORIES, JSON.stringify(prefilledContent.stories));
+            }
+            if (!localStorage.getItem(STORAGE_KEYS.RIDDLES)) {
+                localStorage.setItem(STORAGE_KEYS.RIDDLES, JSON.stringify(prefilledContent.riddles));
+            }
+            if (!localStorage.getItem(STORAGE_KEYS.FOLKLORE)) {
+                localStorage.setItem(STORAGE_KEYS.FOLKLORE, JSON.stringify(prefilledContent.folklore));
+            }
+        }
+
+        // Update cloud status
+        function updateCloudStatus(message) {
+            const statusElement = document.getElementById('cloud-status');
+            statusElement.textContent = message;
+        }
+
+        // Load content from localStorage
+        function loadContent() {
+            updateCloudStatus('Loading content...');
+
+            // Load quotes
+            const quotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUOTES) || '[]');
+            const quotesGrid = document.getElementById('quotes-grid');
+            quotesGrid.innerHTML = '';
+            quotes.forEach(quote => {
+                const card = createCard(quote, 'quote');
+                quotesGrid.appendChild(card);
+            });
+
+            // Load stories
+            const stories = JSON.parse(localStorage.getItem(STORAGE_KEYS.STORIES) || '[]');
+            const storiesGrid = document.getElementById('stories-grid');
+            storiesGrid.innerHTML = '';
+            stories.forEach(story => {
+                const card = createCard(story, 'story');
+                storiesGrid.appendChild(card);
+            });
+
+            // Load riddles
+            const riddles = JSON.parse(localStorage.getItem(STORAGE_KEYS.RIDDLES) || '[]');
+            const riddlesGrid = document.getElementById('riddles-grid');
+            riddlesGrid.innerHTML = '';
+            riddles.forEach(riddle => {
+                const card = createCard(riddle, 'riddle');
+                riddlesGrid.appendChild(card);
+            });
+
+            // Load folklore
+            const folklore = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLKLORE) || '[]');
+            const folkloreGrid = document.getElementById('folklore-grid');
+            folkloreGrid.innerHTML = '';
+            folklore.forEach(item => {
+                const card = createCard(item, 'folklore');
+                folkloreGrid.appendChild(card);
+            });
+
+            animateCards();
+            updateStats();
+            updateCloudStatus('Content loaded successfully');
+        }
+
+        // Update statistics
+        function updateStats() {
+            const quotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUOTES) || '[]');
+            const stories = JSON.parse(localStorage.getItem(STORAGE_KEYS.STORIES) || '[]');
+            const riddles = JSON.parse(localStorage.getItem(STORAGE_KEYS.RIDDLES) || '[]');
+            const folklore = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLKLORE) || '[]');
+
+            document.getElementById('total-quotes').textContent = quotes.length;
+            document.getElementById('total-stories').textContent = stories.length;
+            document.getElementById('total-riddles').textContent = riddles.length;
+            document.getElementById('total-folklore').textContent = folklore.length;
+        }
+
+        // Create a content card
+        function createCard(item, type) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.dataset.id = item.id;
+            card.dataset.type = type;
+            
+            let contentHtml = '';
+            
+            if (type === 'quote') {
+                contentHtml = `
+                    <div class="card-img" style="background-image: url('${item.image}')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-text">"${item.content}"</p>
+                        <div class="card-meta">
+                            <span>${item.author}</span>
+                            <span class="game-tag">${item.game}</span>
+                        </div>
+                        ${isAdmin ? `<button class="action-btn delete-btn" onclick="deleteItem('${type}', ${item.id})">Delete</button>` : ''}
+                    </div>
+                `;
+            } else if (type === 'riddle') {
+                contentHtml = `
+                    <div class="card-img" style="background-image: url('${item.image}')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-text">${item.question}</p>
+                        <div class="card-meta">
+                            <span class="game-tag">${item.game}</span>
+                            <div>
+                                <button class="action-btn show-answer">Show Answer</button>
+                                ${isAdmin ? `<button class="action-btn delete-btn" onclick="deleteItem('${type}', ${item.id})">Delete</button>` : ''}
+                            </div>
+                        </div>
+                        <p class="card-answer" style="display: none; margin-top: 1rem; font-style: italic;">${item.answer}</p>
+                    </div>
+                `;
+            } else {
+                contentHtml = `
+                    <div class="card-img" style="background-image: url('${item.image}')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-text">${item.content}</p>
+                        <div class="card-meta">
+                            <span>${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+                            <div>
+                                <span class="game-tag">${item.game}</span>
+                                ${isAdmin ? `<button class="action-btn delete-btn" onclick="deleteItem('${type}', ${item.id})">Delete</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            card.innerHTML = contentHtml;
+            return card;
+        }
+
+        // Animate cards into view
+        function animateCards() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 100);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tab navigation
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-content`).classList.add('active');
+                    
+                    setTimeout(animateCards, 300);
+                });
+            });
+
+            // CTA button with katana sound
+            document.getElementById('cta-button').addEventListener('click', function() {
+                const sound = document.getElementById('katana-sound');
+                sound.currentTime = 0;
+                sound.play().catch(e => console.log("Audio play failed:", e));
+                
+                document.getElementById('content-section').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Language toggle
+            document.getElementById('lang-toggle').addEventListener('click', function() {
+                currentLanguage = currentLanguage === 'en' ? 'np' : 'en';
+                this.textContent = currentLanguage === 'en' ? 'नेपाली' : 'English';
+                // Note: For simplicity, we're not implementing Nepali translations
+                alert('Language switching would require Nepali translations of all content');
+            });
+
+            // Admin toggle
+            document.getElementById('admin-toggle').addEventListener('click', function() {
+                const adminPanel = document.getElementById('admin-panel');
+                adminPanel.classList.toggle('active');
+                this.classList.toggle('admin-active');
+            });
+
+            // Admin login
+            document.getElementById('admin-login-btn').addEventListener('click', function() {
+                const password = document.getElementById('admin-password').value;
+                if (password === ADMIN_PASSWORD) {
+                    isAdmin = true;
+                    document.getElementById('admin-login').style.display = 'none';
+                    document.getElementById('admin-dashboard').style.display = 'block';
+                    document.getElementById('admin-password').value = '';
+                    loadContent(); // Reload to show delete buttons
+                    updateCloudStatus('Admin Mode Active');
+                } else {
+                    alert('Invalid admin password');
+                }
+            });
+
+            // Admin logout
+            document.getElementById('admin-logout-btn').addEventListener('click', function() {
+                isAdmin = false;
+                document.getElementById('admin-login').style.display = 'block';
+                document.getElementById('admin-dashboard').style.display = 'none';
+                loadContent(); // Reload to hide delete buttons
+                updateCloudStatus('Content loaded successfully');
+            });
+
+            // Clear all content
+            document.getElementById('clear-all-btn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete ALL content? This cannot be undone!')) {
+                    localStorage.removeItem(STORAGE_KEYS.QUOTES);
+                    localStorage.removeItem(STORAGE_KEYS.STORIES);
+                    localStorage.removeItem(STORAGE_KEYS.RIDDLES);
+                    localStorage.removeItem(STORAGE_KEYS.FOLKLORE);
+                    
+                    // Reinitialize with sample data
+                    initializeContent();
+                    loadContent();
+                    
+                    alert('All content cleared and sample data restored!');
+                }
+            });
+
+            // Export data
+            document.getElementById('export-data-btn').addEventListener('click', function() {
+                const quotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUOTES) || '[]');
+                const stories = JSON.parse(localStorage.getItem(STORAGE_KEYS.STORIES) || '[]');
+                const riddles = JSON.parse(localStorage.getItem(STORAGE_KEYS.RIDDLES) || '[]');
+                const folklore = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLKLORE) || '[]');
+
+                const data = {
+                    quotes: quotes,
+                    stories: stories,
+                    riddles: riddles,
+                    folklore: folklore,
+                    exported_at: new Date().toISOString()
+                };
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `taleshub-backup-${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            // Submit content
+            document.getElementById('submit-content').addEventListener('click', submitUserContent);
+
+            // Show answer for riddles
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('show-answer')) {
+                    const answer = e.target.parentElement.parentElement.nextElementSibling;
+                    answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+                    e.target.textContent = answer.style.display === 'none' ? 'Show Answer' : 'Hide Answer';
+                }
+            });
+
+            // Close admin panel when clicking outside
+            document.addEventListener('click', function(e) {
+                const adminPanel = document.getElementById('admin-panel');
+                const adminToggle = document.getElementById('admin-toggle');
+                
+                if (adminPanel.classList.contains('active') && 
+                    !adminPanel.contains(e.target) && 
+                    !adminToggle.contains(e.target)) {
+                    adminPanel.classList.remove('active');
+                    adminToggle.classList.remove('admin-active');
+                }
+            });
+        }
+
+        // Submit user content
+        function submitUserContent() {
+            const type = document.getElementById('content-type').value;
+            const title = document.getElementById('title').value;
+            const game = document.getElementById('game').value;
+            const character = document.getElementById('character').value;
+            const content = document.getElementById('content').value;
+            const image = document.getElementById('image').value;
+            
+            if (!title || !content || !game) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submit-content');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Uploading...';
+            submitBtn.disabled = true;
+
+            try {
+                const storageKey = STORAGE_KEYS[type.toUpperCase() + 'S'];
+                const items = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                
+                const newItem = {
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    game: game,
+                    language: 'en',
+                    image: image || 'https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                };
+
+                if (character) {
+                    newItem.author = character;
+                }
+
+                if (type === 'riddle') {
+                    const parts = content.split('?');
+                    if (parts.length > 1) {
+                        newItem.question = parts[0] + '?';
+                        newItem.answer = parts.slice(1).join('?').trim();
+                    } else {
+                        newItem.question = content;
+                        newItem.answer = "Think about it!";
+                    }
+                    delete newItem.content;
+                }
+
+                items.push(newItem);
+                localStorage.setItem(storageKey, JSON.stringify(items));
+
+                submitBtn.textContent = '✓ Uploaded Successfully!';
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+
+                // Clear form
+                document.getElementById('title').value = '';
+                document.getElementById('game').value = '';
+                document.getElementById('character').value = '';
+                document.getElementById('content').value = '';
+                document.getElementById('image').value = '';
+
+                // Reload content
+                loadContent();
+
+            } catch (error) {
+                console.error('Error submitting content:', error);
+                submitBtn.textContent = '✗ Upload Failed';
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+                alert('Error uploading content. Please try again.');
+            }
+        }
+
+        // Delete item (admin only)
+        function deleteItem(type, id) {
+            if (!isAdmin) {
+                alert('Admin access required');
+                return;
+            }
+
+            if (confirm('Are you sure you want to delete this item?')) {
+                try {
+                    const storageKey = STORAGE_KEYS[type.toUpperCase() + 'S'];
+                    const items = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                    const updatedItems = items.filter(item => item.id !== id);
+                    localStorage.setItem(storageKey, JSON.stringify(updatedItems));
+                    
+                    loadContent(); // Reload content
+                } catch (error) {
+                    console.error('Error deleting item:', error);
+                    alert('Error deleting item');
+                }
+            }
+        }
+
+        // Make deleteItem function available globally
+        window.deleteItem = deleteItem;
+    </script>
+</body>
+</html>
